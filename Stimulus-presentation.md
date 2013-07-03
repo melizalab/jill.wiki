@@ -4,7 +4,7 @@ This tutorial demonstrates how to play audio stimuli through playback ports of a
 
 You'll see some messages on the console, but you shouldn't hear anything yet. That's because jstim hasn't been connected to any of the sound card playback ports. Swith to the Connection window in `qjackctl` and connect jstim:out to one of the system playback ports:
 
-![nil](jstim-connect.png)
+![nil](http://dmeliza.github.io/chirp/images/jstim-connect.png)
 
 Of course, you can connect the output to as many ports as you like, and they will all receive the same input. Try connecting jstim:out to a yass input port. Stop `jstim` with `Ctrl-C`.
 

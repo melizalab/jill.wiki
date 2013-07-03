@@ -16,7 +16,7 @@ To start up the `jdetect` module and connect its input to the first capture chan
 
 The `--count-port` option will cause `jdetect` to create a status port where we can monitor the state of the detector. Now start `yass` and connect it to the status port of `jdetect` using qjackctl or the following shell command: `jack_connect jdetect:count yass:in_2`. The second channel of yass will now show the output of the integrator, as below. Make some noise and see what you get:
 
-![nil](yass-integrate.png)
+![nil](http://dmeliza.github.io/chirp/images/yass-integrate.png)
 
 Note how the signal in the upper trace is associated with an increased in the state of the integrator. When the integrator crosses its threshold, the output port of `jdetect` will go high, and there will be a logged message, for example:
 
@@ -60,7 +60,7 @@ A word on client names. Each client that's connected to the JACK daemon has to h
 
 First, let's talk about the concept of event-time data. If you look at the JACK port list by running `jack_lsp`, you'll see that `jdetect` has an output port called `trig_out`. To see it in the `qjackctl` Connection window, you'll have to switch to the "MIDI" tab, which should look something like this:
 
-![nil](jdetect-connect.png)
+![nil](http://dmeliza.github.io/chirp/images/jdetect-connect.png)
 
 MIDI is a well-established protocol for musical devices to communicate about event times. If you push the key for middle C on a MIDI keyboard, the keyboard doesn't generate the sound. Instead, it sends a short message on the MIDI bus that indicates what key was pressed and when. A synthesizer that receives the signal translates the event into an actual sound.
 
