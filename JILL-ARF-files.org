@@ -1,0 +1,16 @@
+
+** Event logs
+
+=jrecord= stores data from event ports in HDF5 datasets with a compound data type.  The fields are:
+
++ `start`: the frame count when the event occurred
++ `status`: the MIDI status byte of the message. see below for common status values.
++ `message`: a string giving the remainder of the event message. This string may be hex-encoded for some event types and UTF-8 encoded for others.
+
+*** MIDI event types
+
+*JILL* modules use the following status bytes:
+
+|value|explanation|comments|
+|-----+-----------+--------|
+|0-15 |stimulus on|message gives the name of the stimulus, utf-8 encoded|
