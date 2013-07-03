@@ -3,14 +3,20 @@
 
 =jrecord= stores data from event ports in HDF5 datasets with a compound data type.  The fields are:
 
-+ `start`: the frame count when the event occurred
-+ `status`: the MIDI status byte of the message. see below for common status values.
-+ `message`: a string giving the remainder of the event message. This string may be hex-encoded for some event types and UTF-8 encoded for others.
-
-*** MIDI event types
++ =start=: the frame count when the event occurred
++ =status=: the MIDI status byte of the message
++ =message=: a string giving the remainder of the event message. This string may be hex-encoded for some event types and UTF-8 encoded for others.
 
 *JILL* modules use the following status bytes:
 
-|value|explanation|comments|
-|-----+-----------+--------|
-|0-15 |stimulus on|message gives the name of the stimulus, utf-8 encoded|
+|   value | explanation  | message                                        |
+|---------+--------------+------------------------------------------------|
+|    0-15 | stimulus on  | the name of the stimulus, utf-8 encoded string |
+|   16-31 | stimulus off | the name of the stimulus, utf-8 encoded string |
+| 128-143 | note on      | pitch and velocity, 2 bytes, hex encoded       |
+| 144-159 | note off     | pitch and velocity, 2 bytes, hex encoded       |
+
+At present, =jstim= emits stimulus on and stimulus off events when it starts
+and stops playback. =jdetect= emits note on and note off events when it detects
+signals starting and stopping. It uses the MIDI default pitch of 60 and
+velocity of 64
