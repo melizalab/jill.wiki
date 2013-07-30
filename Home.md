@@ -25,6 +25,7 @@ is required, so you will need a reasonbly modern C/C++ compiler.
 
 ## Resources
 
+* [[Network JACK]]
 * [[Other JACK clients]]
 * [[Basic Signal Processing]]
 * [[Performance and Stability]]
