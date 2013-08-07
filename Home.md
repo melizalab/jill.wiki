@@ -23,10 +23,16 @@ is required, so you will need a reasonbly modern C/C++ compiler.
 * [[Triggered Recording]]
 * [[Recording Stimulus-Evoked Activity]]
 
-## Resources
+## Topics
 
 * [[Network JACK]]
 * [[Other JACK clients]]
 * [[Basic Signal Processing]]
 * [[Performance and Stability]]
 * [[JILL ARF files]]
+
+## Resources
+
+* [JACK website](http://www.jackaudio.org)
+* [Notes on optimizing Linux systems for realtime audio processing](http://wiki.linuxaudio.org/wiki/system_configuration)
+* [JACK driver for the Intan RHD2000 eval board](https://github.com/dmeliza/jack_rhd2000) (under development)
