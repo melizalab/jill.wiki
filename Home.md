@@ -25,6 +25,7 @@ is required, so you will need a reasonbly modern C/C++ compiler.
 
 ## Topics
 
+* [[Multiple Hardware Devices]]
 * [[Network JACK]]
 * [[Other JACK clients]]
 * [[Basic Signal Processing]]
