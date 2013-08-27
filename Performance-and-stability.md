@@ -36,6 +36,9 @@ For Red Hat based system, CCRMA at Stanford maintains a repository with patched 
 
 You can also try to recompile the kernel yourself with the realtime preemption patches enabled.
 
-## Disable CPU frequency scaling:
+## Other settings
 
- Run `cpufreq-set -g performance` or `cpufreq-selector -g performance` as root. Disable bus-frequency scaling, C1E halt states, and EIST in BIOS.
+This script will test various setting in your installation and make reccomendations for improvement:
+
+https://github.com/raboof/realtimeconfigquickscan
+
