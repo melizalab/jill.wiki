@@ -9,7 +9,7 @@ experiments.
 ## Installation
 
 **JILL** should work on any system that can run JACK. Some compiling from source
-is required, so you will need a reasonbly modern C/C++ compiler.
+is required, so you will need a reasonably modern C/C++ compiler.
 
 * [[Debian|Debian Installation]]
 * [[OS X|OSX Installation]]
@@ -36,4 +36,5 @@ is required, so you will need a reasonbly modern C/C++ compiler.
 
 * [JACK website](http://www.jackaudio.org)
 * [Notes on optimizing Linux systems for realtime audio processing](http://wiki.linuxaudio.org/wiki/system_configuration)
+* [Notes on latency in JACK](http://apps.linuxaudio.org/wiki/jack_latency_tests)
 * [JACK driver for the Intan RHD2000 eval board](https://github.com/dmeliza/jack_rhd2000) (under development)

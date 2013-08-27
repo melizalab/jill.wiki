@@ -40,17 +40,6 @@ awk '$1 ~ /[-0-9]/{print $NR/4,$1,$2} zitaout.log | gnuplot -p -e 'plot "-" usin
 
 Spikes in this time series may indicate that one of the two clocks is not as consistent as the other (a common scenario when one of the devices is on a USB bus).  These spikes will cause the resampler in zita to adjust, possibly distorting the signal.  Try setting the sampling rate or fragment size for the sound card to different values if there are a lot of spikes. Some simple experiments comparing the zero-crossing rate of a sine wave on the copy line indicate that the distortions are very small, on the order of 0.05%.
 
-Note that in this configuration there will still be a delay between the time when `jstim` sends a trigger event to `jrecord` and the actual time of the stimulus onset, and thus it's a good idea to measure this delay precisely (using `jack_iodelay`), and an even better idea to calculate offline the cross-correlation between the signal on the copy line and the presented signal.
+Note that in this configuration there will still be a delay between the time when `jstim` sends a trigger event to `jrecord` and the actual time of the stimulus onset, and thus it's a good idea to measure this delay precisely (using `jack_iodelay`), and an even better idea to calculate offline the cross-correlation between the signal on the copy line and the presented signal (see [[Recording Stimulus-Evoked Activity]])
 
-## Post-processing correction for playback delay
-
-The `jrecord_postproc.py` script can calculate the actual time of stimulus onset by comparing a recording of the copy line with the original stimulus file. Currently, it only works with the software-synchronization configuration described above, because it uses the records of stimulus onset and offset emitted by `jstim` and stored in `trig_in` dataset to determine what stimulus was presented.  However, in principle the same algorithm can be used to identify the stimulus as well as the time it started so future versions may support the hardware-synchronization configuration.
-
-`jrecord_postproc` works by cross-correlating the copy line recording with the stimulus known to be presented in an entry. It also uses the onset and offset times recorded by `jrecord` as hints for where to look for the real onsets and offsets. The script first calculates the differences between recorded onsets/offsets and the true onsets/offsets, then presents statistics on the errors to the user.  The delay should be nearly constant (within 2-3 samples, depending on the quality of the copy line signal) across all entries and between onsets/offsets.
-
-Example:
-
-````
-jrecord_postproc.py -r copy_line_channel -t trig_in recording.arf /path/to/stimuli
-````
 

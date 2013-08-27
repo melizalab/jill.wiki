@@ -45,5 +45,19 @@ Note that we used the `-E` flag to instruct `jrecord` to create an event port, w
 
 Alternatively, you can configure `jrecord` in triggered mode so that `pretrigger + posttrigger` is greater than the gap between stimuli. When this is the case, the first sample in each epoch will be immediately after the last sample in the previous epoch. This gives you a continuous recording, but conveniently divided into epochs associated with specific stimuli. You can stitch the data back together later if you need to process it as a continuous stream.
 
+## Post-processing correction for playback delay
+
 **IMPORTANT NOTE:** There is a delay between when `jstim` sends a signal to the sound card and when the sound is output from the speaker. Almost all of this delay is due to buffering. **DO NOT** use the times of the events stored by `jrecord` in analysis, until you've determined what
-the delay is. It's strongly recommended that you run the signal from the sound card output to one of your recording system's inputs so that you know exactly what was being presented (or better yet, use a microphone to record what the animal actually heard).  See http://apps.linuxaudio.org/wiki/jack_latency_tests for a more detailed discussion of latency and how to measure it.
+the delay is. It's strongly recommended that you run the signal from the sound card output to one of your recording system's inputs so that you know exactly what was being presented (or better yet, use a microphone to record what the animal actually heard).
+
+The `jrecord_postproc.py` script can adjust trigger times to compensate for playback latency. It calculates the actual time of stimulus onset by comparing a recording of the presented stimulus with the original stimulus file. Currently, it only works with the software-synchronization configuration described above, because it uses the records of stimulus onset and offset emitted by `jstim` and stored in `trig_in` dataset to determine what stimulus was presented.  However, in principle the same algorithm can be used to identify the stimulus as well as the time it started so future versions may support the hardware-synchronization configuration.
+
+`jrecord_postproc` works by cross-correlating the copy line recording with the stimulus known to be presented in an entry. It also uses the onset and offset times recorded by `jrecord` as hints for where to look for the real onsets and offsets. The script first calculates the differences between recorded onsets/offsets and the true onsets/offsets, then presents statistics on the errors to the user.  The delay should be nearly constant (within 2-3 samples, depending on the quality of the copy line signal) across all entries and between onsets/offsets.
+
+Example:
+
+````
+jrecord_postproc.py -r copy_line_channel -t trig_in recording.arf /path/to/stimuli
+````
+
+

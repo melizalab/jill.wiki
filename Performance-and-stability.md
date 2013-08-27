@@ -38,7 +38,7 @@ You can also try to recompile the kernel yourself with the realtime preemption p
 
 ## Other settings
 
-This script will test various setting in your installation and make reccomendations for improvement:
+This script will test various settings in your installation and make recommendations for improvement:
 
 https://github.com/raboof/realtimeconfigquickscan
 
