@@ -34,8 +34,8 @@ is required, so you will need a reasonably modern C/C++ compiler.
 
 ## Resources
 
-* [JILL specification](doc/specification.org)
-* [JILL implementation notes](doc/mainpage.md)
+* [JILL specification](https://github.com/dmeliza/jill/blob/master/doc/specification.org)
+* [JILL implementation notes](https://github.com/dmeliza/jill/blob/master/doc/mainpage.md)
 * [JACK website](http://www.jackaudio.org)
 * [Notes on optimizing Linux systems for realtime audio processing](http://wiki.linuxaudio.org/wiki/system_configuration)
 * [Notes on latency in JACK](http://apps.linuxaudio.org/wiki/jack_latency_tests)
