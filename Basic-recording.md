@@ -9,7 +9,7 @@ Let this process run for a few seconds, quit it with `Ctrl-C`, and then examine 
     jill_log                 Dataset {14/Inf}
     jrecord_0000             Group
 
-You can print a log of all the events that occurred during the recording session, including port connections and disconnections, with `h5ls -d <filename>/jill_log`. The `jrecord_0000` group will contain datasets, one for each channel that was recorded. See the [ARF specification](https://github.com/dmeliza/arf/blob/master/specification.org) for more information on how data is organized.
+You can print a log of all the events that occurred during the recording session, including port connections and disconnections, with `h5ls -d <filename>/jill_log`. The `jrecord_0000` group will contain datasets, one for each channel that was recorded. See the [ARF specification](https://meliza.org/spec:1/arf/) for more information on how data is organized.
 
 You can (and should) record metadata about the experiment when making recordings by specifying attributes as commandline arguments. For example:
 
