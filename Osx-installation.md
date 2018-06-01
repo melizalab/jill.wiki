@@ -29,13 +29,7 @@ At this point you're ready to go through the first tutorial.
 Most of the prerequisites are availble through MacPorts:
 
     sudo port install scons boost libsamplerate libsndfile zmq22
-    sudo port install hdf5-18 -cxx +threadsafe
-
-You also need to install ARF:
-
-    git clone https://github.com/dmeliza/arf.git
-    cd arf
-    sudo make install
+    sudo port install hdf5 -cxx +threadsafe
 
 ## JILL modules
 
