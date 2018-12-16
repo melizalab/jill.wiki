@@ -24,7 +24,8 @@ At this point you're ready to go through the first tutorial.
 
 Most of the prerequisites are availble through package managers:
 
-    sudo apt-get install scons libboost-all-dev libsndfile1-dev libsamplerate0-dev libzmq3-dev \
+    sudo apt-get install scons libboost-system-dev libboost-date-time-dev libboost-program-options-dev \
+     libboost-filesystem-dev libsndfile1-dev libsamplerate0-dev libzmq3-dev \
      hdf5-helpers hdf5-tools libhdf5-dev 
 
 You also need to install ARF:
