@@ -1,5 +1,5 @@
-These instructions have been tested on Debian 7 and should work any other
-Debian-based Linux system without modification. They should also work on Red Hat
+These instructions have been tested on Debian 9.5 and should work any other
+Debian-based Linux system, though some package names may have changed. They should also work on Red Hat
 based systems, but you'll have to find the equivalent packages in your package
 manager.
 
@@ -24,8 +24,8 @@ At this point you're ready to go through the first tutorial.
 
 Most of the prerequisites are availble through package managers:
 
-    sudo apt-get install scons libboost-all-dev libsndfile1-dev libsamplerate0-dev \
-     hdf5-helpers hdf5-tools libhdf5-dev libzmq-dev
+    sudo apt-get install scons libboost-all-dev libsndfile1-dev libsamplerate0-dev libzmq3-dev \
+     hdf5-helpers hdf5-tools libhdf5-dev 
 
 You also need to install ARF:
 
