@@ -33,13 +33,15 @@ You also need to install ARF:
     cd arf
     sudo make install
 
+If you don't need to use `jrecord`, you can skip this step and omit the hdf5-related packages.
+
 ## JILL modules
 
     git clone https://github.com/dmeliza/jill.git
     cd jill
     scons -Q modules
 
-You can run the modules from their build directory. (e.g. `modules/jstim`). To install modules in a system location, use the following command:
+To omit compiling `jrecord`, run `scons -Q --no-arf modules` instead. You can run the modules from their build directory. (e.g. `modules/jstim`). To install modules in a system location, use the following command:
 
     scons -Q install
 
