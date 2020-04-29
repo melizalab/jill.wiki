@@ -30,7 +30,7 @@ Most of the prerequisites are available through MacPorts:
 
     sudo port install scons boost libsamplerate libsndfile zmq
 
-If you plan to use `jrecord`, you will also need to install ARF and its hdf5 dependencies:
+Note that this installs ZMQ 4.x. Older version of ZMQ are no longer compatible. If you plan to use `jrecord`, you will also need to install ARF and its hdf5 dependencies:
 
     sudo port install hdf5 -cxx +threadsafe
     git clone https://github.com/dmeliza/arf.git
