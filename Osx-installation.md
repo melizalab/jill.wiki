@@ -26,10 +26,16 @@ At this point you're ready to go through the first tutorial.
 
 ## JILL prerequisites
 
-Most of the prerequisites are availble through MacPorts:
+Most of the prerequisites are available through MacPorts:
 
-    sudo port install scons boost libsamplerate libsndfile zmq22
+    sudo port install scons boost libsamplerate libsndfile zmq
+
+If you plan to use `jrecord`, you will also need to install ARF and its hdf5 dependencies:
+
     sudo port install hdf5 -cxx +threadsafe
+    git clone https://github.com/dmeliza/arf.git
+    cd arf
+    sudo make install
 
 ## JILL modules
 
@@ -37,7 +43,7 @@ Most of the prerequisites are availble through MacPorts:
     cd jill
     scons -Q modules
 
-You can run the modules from their build directory. (e.g. `modules/jstim`). To
+To omit compiling `jrecord`, run `scons -Q --no-arf modules` instead. You can run the modules from their build directory. (e.g. `modules/jstim`). To
 install modules in a system location, use the following command:
 
     scons -Q install
