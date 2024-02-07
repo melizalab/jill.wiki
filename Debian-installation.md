@@ -1,13 +1,13 @@
-These instructions have been tested on Debian 9.5 and should work any other
-Debian-based Linux system, though some package names may have changed. They should also work on Red Hat
+These instructions have been tested on Debian 12 and should work any other
+Debian-based Linux system, though some package names may differ. They should also work on Red Hat
 based systems, but you'll have to find the equivalent packages in your package
 manager.
 
 ## JACK and qjackctl
 
-    sudo apt-get install jackd1 libjack-dev qjackctl
+    sudo apt-get install jackd2 libjack-jackd2-dev qjackctl
 
-If you wish, you can substitute JACK 2 for JACK 1. Qjackctl is not necessary, but it's extremely useful for connecting clients.
+If you wish, you can substitute JACK 2 for JACK 1. Qjackctl is not necessary, but it's really useful for connecting clients.
 
 ## YASS
 
@@ -25,21 +25,18 @@ At this point you're ready to go through the first tutorial.
 Most of the prerequisites are availble through package managers:
 
     sudo apt-get install scons libboost-system-dev libboost-date-time-dev libboost-program-options-dev \
-     libboost-filesystem-dev libsndfile1-dev libsamplerate0-dev libzmq3-dev \
-     hdf5-helpers hdf5-tools libhdf5-dev 
+     libboost-filesystem-dev libsndfile1-dev libsamplerate0-dev libzmq3-dev
+      
 
-You also need to install ARF:
+If you want to use `jrecord`, you need to install hdf5 and pull in the ARF repository:
 
+    sudo apt-get install hdf5-helpers hdf5-tools libhdf5-dev
+    # run this command in the jill repository
     git clone https://github.com/dmeliza/arf.git
-    cd arf
-    sudo make install
 
-If you don't need to use `jrecord`, you can skip this step and omit the hdf5-related packages.
 
-## JILL modules
+## Building JILL
 
-    git clone https://github.com/dmeliza/jill.git
-    cd jill
     scons -Q modules
 
 To omit compiling `jrecord`, run `scons -Q --no-arf modules` instead. You can run the modules from their build directory. (e.g. `modules/jstim`). To install modules in a system location, use the following command:
