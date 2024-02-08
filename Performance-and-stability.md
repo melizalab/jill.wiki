@@ -40,5 +40,5 @@ You can also try to recompile the kernel yourself with the realtime preemption p
 
 This script will test various settings in your installation and make recommendations for improvement:
 
-https://github.com/raboof/realtimeconfigquickscan
+https://codeberg.org/rtcqs/rtcqs
 
